@@ -1,0 +1,11 @@
+flask
+torch
+torchvision
+diffusers
+transformers
+accelerate
+pillow
+opencv-python
+openai-whisper
+sentencepiece
+safetensors

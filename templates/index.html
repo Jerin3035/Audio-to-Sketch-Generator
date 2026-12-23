@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Audio To Sketch Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎤 Audio To Sketch Generator</h1>
+
+<form action="/generate"
+      method="POST"
+      enctype="multipart/form-data">
+
+<input
+type="file"
+name="audio"
+accept=".wav,.mp3,.m4a"
+required>
+
+<br><br>
+
+<button>
+
+Generate Sketch
+
+</button>
+
+</form>
+
+{% if recognized_text %}
+
+<hr>
+
+<h2>Recognized Text</h2>
+
+<p>{{ recognized_text }}</p>
+
+<h2>Generated Sketch</h2>
+
+<img src="{{ sketch }}"
+width="500">
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
